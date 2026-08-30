@@ -1,0 +1,477 @@
+/* ==========================================================================
+   DESIGN TOKENS
+   ========================================================================== */
+:root {
+  /* Colors */
+  --color-black: #000000;
+  --color-white: #ffffff;
+  --color-icon-border: rgba(0, 0, 0, 0.08);
+
+  /* Hero colors — sampled directly from the Figma export */
+  --color-navy: #252585;
+  --color-lavender: #bbbbd9;
+
+  /* Typography
+     NOTE: Exact Figma font not yet provided. Using a clean system fallback
+     for now. Once the real typeface is supplied, update ONLY this variable
+     and the whole site will inherit it. */
+  --font-primary: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+
+  --fw-bold: 700;
+  --fw-semibold: 600;
+  --fw-medium: 500;
+
+  /* Header spacing */
+  --header-padding-y: 48px;
+  --header-padding-x: 96px;
+  --header-padding-x-tablet: 48px;
+  --header-padding-x-mobile: 24px;
+
+  --nav-gap: 48px;
+  --social-gap: 16px;
+  --social-size: 56px;
+}
+
+/* ==========================================================================
+   RESET
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--color-white);
+  font-family: var(--font-primary);
+  color: var(--color-black);
+}
+
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Visible keyboard focus state for all interactive header elements */
+a:focus-visible {
+  outline: 2px solid var(--color-black);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+/* ==========================================================================
+   HEADER LAYOUT
+   ========================================================================== */
+.site-header {
+  position: relative;
+  /* z-index: 0 forces this to establish its own stacking context, so the
+     z-index: -1 color-bleed child stays contained inside it (painting
+     above the header's white background) instead of escaping behind
+     the whole page. */
+  z-index: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  width: 100%;
+  padding: var(--header-padding-y) var(--header-padding-x);
+  background-color: var(--color-white);
+}
+
+/* Lets the hero's navy block bleed up behind the social icons only.
+   z-index: -1 sits above the header's own white background but below
+   the brand/social/nav content, which stays in normal flow on top. */
+.site-header__color-bleed {
+  position: absolute;
+  left: 34.7%;
+  width: 29.1%;
+  top: 0;
+  bottom: 0;
+  background-color: var(--color-navy);
+  z-index: -1;
+}
+
+/* --------------------------------------------------------------------------
+   BRAND
+   -------------------------------------------------------------------------- */
+.brand {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+.brand__name {
+  margin: 0;
+  font-size: 2.5rem;
+  line-height: 1;
+  font-weight: var(--fw-bold);
+  color: var(--color-black);
+  letter-spacing: -0.01em;
+}
+
+.brand__title {
+  margin: 6px 0 0;
+  font-size: 1.125rem;
+  line-height: 1;
+  font-weight: var(--fw-semibold);
+  color: var(--color-black);
+}
+
+/* --------------------------------------------------------------------------
+   SOCIAL LINKS
+   Positioned on the SAME fixed column (left/width) as the color-bleed
+   and hero blue block below, rather than flex-distributed — this keeps
+   the icons precisely centered on that column regardless of how wide
+   the brand or nav text ends up being.
+   -------------------------------------------------------------------------- */
+.social-links {
+  position: absolute;
+  left: 34.7%;
+  width: 29.1%;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--social-gap);
+}
+
+.social-links__item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--social-size);
+  height: var(--social-size);
+  border-radius: 50%;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-icon-border);
+  color: var(--color-black);
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.social-links__item:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-black);
+}
+
+/* --------------------------------------------------------------------------
+   NAVIGATION
+   -------------------------------------------------------------------------- */
+.main-nav ul {
+  display: flex;
+  align-items: center;
+  gap: var(--nav-gap);
+}
+
+.main-nav a {
+  font-size: 1.0625rem;
+  font-weight: var(--fw-medium);
+  color: var(--color-black);
+  white-space: nowrap;
+  position: relative;
+  padding-bottom: 4px;
+}
+
+.main-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background-color: var(--color-black);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.2s ease;
+}
+
+.main-nav a:hover::after,
+.main-nav a:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* ==========================================================================
+   RESPONSIVE — TABLET
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .site-header {
+    padding: 40px var(--header-padding-x-tablet);
+    gap: 24px;
+  }
+
+  :root {
+    --nav-gap: 28px;
+    --social-gap: 12px;
+    --social-size: 48px;
+  }
+
+  .brand__name {
+    font-size: 2rem;
+  }
+
+  .brand__title {
+    font-size: 1rem;
+  }
+
+  .main-nav a {
+    font-size: 0.9375rem;
+  }
+}
+
+/* ==========================================================================
+   RESPONSIVE — MOBILE
+   Stacks the three groups vertically so nothing overflows horizontally.
+   No hamburger menu; hierarchy (brand -> social -> nav) is preserved.
+   ========================================================================== */
+@media (max-width: 640px) {
+  .site-header {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 32px var(--header-padding-x-mobile);
+    gap: 24px;
+  }
+
+  .brand {
+    align-items: center;
+  }
+
+  /* Below tablet the icons rejoin normal flow and stack with the rest
+     of the header instead of sitting on the fixed desktop column. */
+  .social-links {
+    position: static;
+    width: auto;
+  }
+
+  .main-nav ul {
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 12px;
+    column-gap: 20px;
+  }
+}
+
+/* ==========================================================================
+   HERO
+   All positions below are percentages derived from measuring the actual
+   Figma export (2880px canvas). The hero "stage" represents the full
+   composition; every shape/photo/text block is placed as a % of it, so it
+   scales proportionally at any viewport width.
+   ========================================================================== */
+.hero {
+  width: 100%;
+  background-color: var(--color-white);
+}
+
+.hero__stage {
+  position: relative;
+  width: 100%;
+  /* Reproduces the ~1781:2880 (height:width) ratio measured from the design */
+  aspect-ratio: 2880 / 1600;
+}
+
+/* --------------------------------------------------------------------------
+   Background shapes
+   -------------------------------------------------------------------------- */
+.hero__shape {
+  position: absolute;
+}
+
+.hero__shape--lavender {
+  left: 12.8%;
+  top: 14%;
+  width: 80.2%;
+  height: 86%;
+  background-color: var(--color-lavender);
+}
+
+.hero__shape--blue {
+  left: 34.7%;
+  top: 0;
+  width: 29.1%;
+  height: 64.5%;
+  background-color: var(--color-navy);
+}
+
+/* White cutout the quicklinks row sits on, matching the Figma composition.
+   z-index sits ABOVE the portrait so it crops the photo's hard bottom
+   edge cleanly instead of that edge showing as a visible seam. */
+.hero__shape--white-cutout {
+  left: 37.8%;
+  top: 84%;
+  width: 55.2%;
+  height: 16%;
+  background-color: var(--color-white);
+  z-index: 3;
+}
+
+/* --------------------------------------------------------------------------
+   Outlined "ISI / MEN" typography
+   NOTE: -webkit-text-stroke is used for the outline effect. This is
+   well supported in modern Chrome/Safari/Edge/Firefox. A solid-fill
+   fallback color is set first so older browsers still show something
+   readable instead of invisible text.
+   -------------------------------------------------------------------------- */
+.hero__outline-text {
+  position: absolute;
+  left: 6%;
+  top: 36%;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  font-size: clamp(3.5rem, 11vw, 11rem);
+  font-weight: var(--fw-bold);
+  line-height: 0.95;
+  letter-spacing: 0.01em;
+  color: var(--color-lavender);
+  -webkit-text-stroke: 2px var(--color-navy);
+  text-stroke: 2px var(--color-navy);
+  user-select: none;
+  z-index: 1;
+}
+
+/* --------------------------------------------------------------------------
+   Portrait
+   -------------------------------------------------------------------------- */
+.hero__portrait {
+  position: absolute;
+  left: 37.8%;
+  top: 4%;
+  width: 24%;
+  /* Extends past the white cutout's top edge (84%) on purpose — the
+     cutout (z-index: 3) draws over this overlap and hides the photo's
+     hard bottom edge instead of it showing as a visible seam. */
+  height: 88%;
+  margin: 0;
+  z-index: 2;
+}
+
+.hero__portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
+/* --------------------------------------------------------------------------
+   Intro copy (headline / paragraph / CTA)
+   -------------------------------------------------------------------------- */
+.hero__intro {
+  position: absolute;
+  left: 63%;
+  top: 20%;
+  width: 30%;
+  z-index: 2;
+}
+
+.hero__headline {
+  margin: 0 0 20px;
+  font-size: clamp(1.75rem, 2.6vw, 2.75rem);
+  line-height: 1.15;
+  font-weight: var(--fw-bold);
+  color: var(--color-black);
+}
+
+.hero__text {
+  margin: 0 0 28px;
+  font-size: clamp(0.9375rem, 1.1vw, 1.0625rem);
+  line-height: 1.6;
+  color: var(--color-black);
+  max-width: 34ch;
+}
+
+.hero__cta {
+  display: inline-block;
+  font-size: 1rem;
+  font-weight: var(--fw-semibold);
+  color: var(--color-black);
+  padding-bottom: 6px;
+  border-bottom: 1.5px solid var(--color-black);
+}
+
+/* --------------------------------------------------------------------------
+   Quicklinks row (Download cv / Latest Work / Case Studies)
+   -------------------------------------------------------------------------- */
+.hero__quicklinks {
+  position: absolute;
+  left: 46.5%;
+  top: 88%;
+  width: auto;
+  display: flex;
+  align-items: center;
+  gap: clamp(32px, 5vw, 72px);
+  z-index: 4;
+}
+
+.hero__quicklinks a {
+  font-size: 1.0625rem;
+  font-weight: var(--fw-bold);
+  color: var(--color-black);
+  padding: 0 4px 4px;
+  border-bottom: 1.5px solid var(--color-black);
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   HERO — RESPONSIVE
+   Below tablet, the layered composition collapses into a simple stacked
+   flow: photo, then headline/copy, then quicklinks. Preserves hierarchy
+   without trying to force the layered layout into a cramped viewport.
+   ========================================================================== */
+@media (max-width: 900px) {
+  .hero__stage {
+    aspect-ratio: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+    padding: 40px 24px 56px;
+  }
+
+  .hero__shape,
+  .hero__outline-text {
+    display: none;
+  }
+
+  .hero__portrait {
+    position: static;
+    width: 70%;
+    max-width: 340px;
+    height: auto;
+    aspect-ratio: 692 / 1290;
+  }
+
+  .hero__intro {
+    position: static;
+    width: 100%;
+    max-width: 480px;
+    text-align: center;
+  }
+
+  .hero__text {
+    max-width: none;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero__quicklinks {
+    position: static;
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+}
